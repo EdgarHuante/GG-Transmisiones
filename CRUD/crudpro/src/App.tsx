@@ -25,8 +25,13 @@ function App() {
   };
 
   const deleteTodo = (id: number) => {
+  const element = document.getElementById(String(id));
+  element?.classList.add("deleteAnimation");
+
+  setTimeout(() => {
     setTodos(todos.filter((todo) => todo.id !== id));
-  };
+  }, 300);
+};
 
   const startEdit = (id: number, text: string) => {
     setEditingId(id);
@@ -67,40 +72,44 @@ function App() {
 
       <div className="todoList">
         {todos.map((todo) => (
-          <div key={todo.id} className="todoItem">
+<div key={todo.id} id={String(todo.id)} className="todoItem">
+  {editingId === todo.id ? (
+    <div className="editSection">
+      <input
+        className="editInput"
+        value={editText}
+        onChange={(e) => setEditText(e.target.value)}
+      />
 
-            {editingId === todo.id ? (
-              <div className="editSection">
-                <input
-                  className="editInput"
-                  value={editText}
-                  onChange={(e) => setEditText(e.target.value)}
-                />
+      <button className="saveBtn" onClick={() => saveEdit(todo.id)}>
+        ✔
+      </button>
 
-                <button className="saveBtn" onClick={() => saveEdit(todo.id)}>
-                  ✔
-                </button>
+      <button className="cancelBtn" onClick={cancelEdit}>
+        ❌
+      </button>
+    </div>
+  ) : (
+    <>
+      <span>{todo.text}</span>
 
-                <button className="cancelBtn" onClick={cancelEdit}>
-                  ❌
-                </button>
-              </div>
-            ) : (
-              <>
-                <span onClick={() => startEdit(todo.id, todo.text)}>
-                  {todo.text}
-                </span>
-              </>
-            )}
+      <button
+        className="editBtn"
+        onClick={() => startEdit(todo.id, todo.text)}
+      >
+        ✏️
+      </button>
+    </>
+  )}
 
-            <button
-              className="deleteBtn"
-              onClick={() => deleteTodo(todo.id)}
-            >
-              🗑
-            </button>
+  <button
+    className="deleteBtn"
+    onClick={() => deleteTodo(todo.id)}
+  >
+    🗑
+  </button>
 
-          </div>
+</div>
         ))}
       </div>
     </div>
